@@ -1,0 +1,30 @@
+﻿{
+  "name": "product-catalog-mcp",
+  "version": "1.0.0",
+  "description": "Read-only MCP server exposing a product catalog database with validation, rate limiting, and logging.",
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "data",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "start:prod": "node dist/index.js",
+    "check": "node --check src/index.js && node --check src/dataSource.js && node --check src/logger.js && node --check src/rateLimiter.js",
+    "build": "node scripts/build.mjs",
+    "build:check": "node --check dist/index.js",
+    "prepack": "npm run build"
+  },
+  "keywords": ["mcp", "model-context-protocol", "products", "read-only"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
